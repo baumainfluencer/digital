@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Знайди свою нішу | AINFLUENCER</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap');
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --orange: #E8470A;
+      --orange-light: #FF5C1A;
+      --black: #0D0D0D;
+      --bg: #F5F5F5;
+      --surface: #ffffff;
+      --border: #E2E2E2;
+      --text: #111111;
+      --muted: #666666;
+      --tag-bg: #FFF0EB;
+    }
+    body { font-family: 'Inter', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; }
+
+    header { background: var(--black); padding: 18px 40px; display: flex; align-items: center; justify-content: space-between; }
+    .logo { font-size: 13px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+    .lesson-tag { background: var(--orange); color: #fff; font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; padding: 5px 14px; border-radius: 20px; }
+
+    .hero { background: var(--black); padding: 48px 40px 52px; }
+    .hero-inner { max-width: 820px; margin: 0 auto; }
+    .hero-eyebrow { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--orange); margin-bottom: 14px; }
+    .hero h1 { font-size: clamp(26px, 4.5vw, 40px); font-weight: 900; line-height: 1.1; color: #fff; margin-bottom: 16px; }
+    .hero h1 span { color: var(--orange); }
+    .hero-sub { font-size: 15px; color: #999; line-height: 1.65; max-width: 600px; }
+
+    main { flex: 1; max-width: 820px; margin: 0 auto; width: 100%; padding: 48px 40px 60px; }
+    .section { margin-bottom: 44px; }
+    .section-label { font-size: 10px; font-weight: 700; letter-spacing: 0.16em; text-transform: uppercase; color: var(--orange); margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
+    .section-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+    /* ANNA QUOTE */
+    .quote-box { background: var(--black); border-radius: 14px; padding: 28px 32px; margin-bottom: 44px; position: relative; }
+    .quote-mark { font-size: 48px; color: var(--orange); line-height: 1; margin-bottom: 8px; font-family: Georgia, serif; }
+    .quote-text { font-size: 16px; color: #fff; line-height: 1.7; font-weight: 500; margin-bottom: 16px; }
+    .quote-author { font-size: 12px; color: #666; text-transform: uppercase; letter-spacing: 0.1em; font-weight: 600; }
+
+    /* QUESTION BLOCKS */
+    .q-block { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin-bottom: 12px; transition: border-color 0.2s; }
+    .q-block:focus-within { border-color: var(--orange); }
+    .q-num { font-size: 10px; font-weight: 700; color: var(--orange); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+    .q-label { font-size: 14px; font-weight: 700; color: var(--text); margin-bottom: 6px; line-height: 1.4; }
+    .q-hint { font-size: 12px; color: var(--muted); margin-bottom: 14px; line-height: 1.55; font-style: italic; }
+    textarea {
+      width: 100%;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      color: var(--text);
+      background: var(--bg);
+      resize: vertical;
+      min-height: 80px;
+      outline: none;
+      transition: border-color 0.2s;
+      line-height: 1.6;
+    }
+    textarea:focus { border-color: var(--orange); }
+    textarea::placeholder { color: #bbb; }
+
+    /* GENERATE BUTTON */
+    .generate-wrap { text-align: center; margin: 32px 0; }
+    .generate-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 16px 40px;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      letter-spacing: 0.02em;
+      transition: opacity 0.15s, transform 0.1s;
+    }
+    .generate-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+    .generate-btn:active { transform: translateY(0); }
+
+    /* RESULT BLOCK */
+    .result-block { display: none; }
+    .result-block.visible { display: block; }
+
+    .prompt-container { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-bottom: 20px; }
+    .prompt-header { background: var(--black); padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; }
+    .prompt-title { font-size: 12px; font-weight: 700; color: #fff; letter-spacing: 0.06em; text-transform: uppercase; }
+    .copy-btn {
+      background: var(--orange);
+      color: #fff;
+      border: none;
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: opacity 0.15s;
+      font-family: 'Inter', sans-serif;
+    }
+    .copy-btn:hover { opacity: 0.85; }
+    .copy-btn.copied { background: #2a7a2a; }
+    .prompt-body { padding: 22px; }
+    .prompt-output {
+      font-size: 13px;
+      line-height: 1.75;
+      color: var(--text);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 16px 18px;
+      white-space: pre-wrap;
+      font-family: 'Inter', sans-serif;
+    }
+
+    /* WHERE TO USE */
+    .models-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 20px; }
+    .model-card { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; text-align: center; }
+    .model-name { font-size: 14px; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .model-url { font-size: 11px; color: var(--orange); text-decoration: none; font-weight: 600; }
+    .model-url:hover { text-decoration: underline; }
+
+    /* TIP BOX */
+    .tip-box { background: var(--tag-bg); border: 1px solid rgba(232,71,10,0.2); border-radius: 12px; padding: 18px 20px; display: flex; gap: 14px; align-items: flex-start; margin-top: 20px; }
+    .tip-icon { font-size: 18px; flex-shrink: 0; margin-top: 1px; }
+    .tip-text { font-size: 13px; color: var(--text); line-height: 1.65; }
+    .tip-text strong { color: var(--orange); display: block; margin-bottom: 4px; font-size: 14px; }
+
+    .steps-next { display: flex; flex-direction: column; gap: 10px; }
+    .next-step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; }
+    .next-num { width: 32px; height: 32px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff; flex-shrink: 0; }
+    .next-text { font-size: 13px; color: var(--muted); line-height: 1.65; padding-top: 5px; }
+    footer { background: var(--black); padding: 22px 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-top: auto; }
+    .footer-brand { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; text-transform: uppercase; color: #fff; }
+    .footer-contact { font-size: 12px; color: #666; }
+    .footer-contact a { color: var(--orange); text-decoration: none; }
+
+    .steps-next { display: flex; flex-direction: column; gap: 10px; }
+    .next-step { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; display: grid; grid-template-columns: 32px 1fr; gap: 14px; align-items: start; }
+    .next-num { width: 32px; height: 32px; background: var(--orange); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 900; color: #fff; flex-shrink: 0; }
+    .next-text { font-size: 13px; color: var(--muted); line-height: 1.65; padding-top: 5px; }
+    .next-text strong { color: var(--text); font-weight: 600; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <span class="logo">AINFLUENCER</span>
+    <span class="lesson-tag">Бонус</span>
+  </header>
+
+  <div class="hero">
+    <div class="hero-inner">
+      <p class="hero-eyebrow">Інтерактивний гайд · Перший крок</p>
+      <h1>Знайди свою нішу:<br><span>від досвіду до цифрового продукту</span></h1>
+      <p class="hero-sub">Відповідай на питання нижче — з твоїх відповідей згенерується промпт для глибокого аналізу. Запусти його в кількох мовних моделях (Claude, Gemini, GPT) щоб знайти де перетинаються твій хист і інтерес — саме там і живе твоя ніша для цифрових продуктів на Etsy.</p>
+    </div>
+  </div>
+
+  <main>
+
+    <!-- ANNA QUOTE -->
+    <div class="quote-box">
+      <div class="quote-mark">"</div>
+      <div class="quote-text">Ніша має бути не просто прибутковою — вона має бути цікавою тобі. Якщо тема нудна, якщо процес не захоплює — це все рано чи пізно закинеться. Успішний магазин будується на перетині того, що хоче ринок, і того, що цікаво тобі.</div>
+      <div class="quote-author">Анна Баум, засновниця AINFLUENCER</div>
+    </div>
+
+    <!-- QUESTIONS -->
+    <div class="section">
+      <p class="section-label">Блок 1 — Досвід і навички</p>
+
+      <div class="q-block">
+        <div class="q-num">Питання 1</div>
+        <div class="q-label">Чим ти займаєшся або займалась — за роботою чи навчанням?</div>
+        <div class="q-hint">Професія, сфера, посада. Навіть якщо здається "нічого особливого" — пиши. Бухгалтер, вчителька, дизайнерка, менеджерка, лікарка, мама в декреті — все має цінність. (максимально детально)</div>
+        <textarea id="q1" placeholder="Наприклад: 5 років працювала HR-менеджером у ІТ-компанії..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Питання 2</div>
+        <div class="q-label">За якими темами до тебе найчастіше звертаються за порадою — друзі, колеги, родина?</div>
+        <div class="q-hint">Що ти пояснюєш так, що людям одразу стає зрозуміло? Це і є твоя прихована експертиза. (максимально детально)</div>
+        <textarea id="q2" placeholder="Наприклад: питають як вести бюджет, як скласти резюме, як організувати простір вдома..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Питання 3</div>
+        <div class="q-label">Яку проблему ти сама вирішила — і знаєш як це робити краще за більшість?</div>
+        <div class="q-hint">Це може бути щось побутове, особисте, професійне. Головне — ти вже пройшла цей шлях і маєш систему або підхід. (максимально детально)</div>
+        <textarea id="q3" placeholder="Наприклад: навчилась планувати тиждень так щоб встигати і роботу і дітей, перейшла на веганство без стресу..."></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-label">Блок 2 — Інтереси і захоплення</p>
+
+      <div class="q-block">
+        <div class="q-num">Питання 4</div>
+        <div class="q-label">Які теми тебе захоплюють — так, що ти готова читати про них годинами?</div>
+        <div class="q-hint">Подкасти, книги, YouTube, соцмережі — за якими темами ти споживаєш найбільше контенту? (максимально детально)</div>
+        <textarea id="q4" placeholder="Наприклад: нейронауки, йога, корейська косметика, мінімалізм, психологія стосунків..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Питання 5</div>
+        <div class="q-label">Чим ти займаєшся у вільний час — хобі, захоплення, рутини?</div>
+        <div class="q-hint">Малюєш, готуєш, займаєшся спортом, подорожуєш, колекціонуєш? Навіть якщо це здається "несерйозним". (максимально детально)</div>
+        <textarea id="q5" placeholder="Наприклад: в'яжу, вирощую рослини, веду щоденник, займаюся пілатесом..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Питання 6</div>
+        <div class="q-label">В яких спільнотах, групах або форумах ти є — онлайн або офлайн?</div>
+        <div class="q-hint">Групи за інтересами, батьківські чати, профспільноти, клуби. Там вже живуть люди зі схожими болями. (максимально детально)</div>
+        <textarea id="q6" placeholder="Наприклад: група мам-підприємниць, Telegram-канали про саморозвиток, спільнота любителів скрапбукінгу..."></textarea>
+      </div>
+    </div>
+
+    <div class="section">
+      <p class="section-label">Блок 3 — Формат і стиль</p>
+
+      <div class="q-block">
+        <div class="q-num">Питання 7</div>
+        <div class="q-label">Що тобі ближче — структурувати і систематизувати, чи навчати і пояснювати, чи надихати і оформлювати?</div>
+        <div class="q-hint">Немає правильної відповіді. Від цього залежить який тип продукту тобі буде легше і цікавіше створювати. (максимально детально)</div>
+        <textarea id="q7" placeholder="Наприклад: мені подобається розбивати складне на кроки і робити з цього чіткі списки..."></textarea>
+      </div>
+
+      <div class="q-block">
+        <div class="q-num">Питання 8</div>
+        <div class="q-label">Яка аудиторія тобі найближча — кому ти хочеш допомагати?</div>
+        <div class="q-hint">Мами, студенти, підприємці, люди з ADHD, новачки в якійсь темі, ті хто переїжджає, ті хто міняє кар'єру? Чим конкретніше — тим краще. (максимально детально)</div>
+        <textarea id="q8" placeholder="Наприклад: жінки після 35 які хочуть змінити кар'єру, але не знають з чого почати..."></textarea>
+      </div>
+    </div>
+
+    <!-- GENERATE -->
+    <div class="generate-wrap">
+      <button class="generate-btn" onclick="generatePrompt()">✦ Згенерувати мій промпт</button>
+    </div>
+
+    <!-- RESULT -->
+    <div class="result-block" id="resultBlock">
+
+      <div class="section">
+        <p class="section-label">Твій персоналізований промпт</p>
+        <div class="prompt-container">
+          <div class="prompt-header">
+            <span class="prompt-title">Промпт для брейнстормінгу ніш</span>
+            <button class="copy-btn" id="copyBtn" onclick="copyPrompt()">Скопіювати</button>
+          </div>
+          <div class="prompt-body">
+            <div class="prompt-output" id="promptOutput"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Запусти цей промпт у кількох мовних моделях і порівняй результати</p>
+        <div class="tip-box">
+          <div class="tip-icon">💡</div>
+          <div class="tip-text">
+            <strong>Чому варто запустити в трьох моделях</strong>
+            Claude, Gemini і GPT думають по-різному і запропонують різні кути. Порівняй відповіді: які ніші повторюються в усіх трьох — це сильний сигнал. Які з'явились тільки в одній — теж варто розглянути. А в процесі читання і аналізу результатів у тебе обов'язково з'являться власні ідеї — записуй їх одразу.<br><br>
+            Це початок брейнстормінгу — щоб наштовхнути себе на ідеї, а не отримати готову відповідь. Не обмежуйся першим результатом: якщо якась ніша зачепила — заглибся в діалог, постав уточнюючі питання, попроси розкрити детальніше. Ніша народжується не з одного промпту, а в процесі дослідження.
+          </div>
+        </div>
+        <div class="models-grid">
+          <div class="model-card">
+            <div class="model-name">Claude</div>
+            <a class="model-url" href="https://claude.ai" target="_blank">claude.ai →</a>
+          </div>
+          <div class="model-card">
+            <div class="model-name">Gemini</div>
+            <a class="model-url" href="https://gemini.google.com" target="_blank">gemini.google.com →</a>
+          </div>
+          <div class="model-card">
+            <div class="model-name">ChatGPT</div>
+            <a class="model-url" href="https://chatgpt.com" target="_blank">chatgpt.com →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <p class="section-label">Що робити з результатами</p>
+        <div class="steps-next">
+          <div class="next-step">
+            <div class="next-num">1</div>
+            <div class="next-text">Прочитай всі варіанти і відзнач ті які викликали хоч якийсь відгук — навіть невеликий інтерес, впізнавання, "о, це про мене". Не аналізуй поки — просто відзнач.</div>
+          </div>
+          <div class="next-step">
+            <div class="next-num">2</div>
+            <div class="next-text">З відзначених обери <strong>2–3 ніші</strong> які подобаються найбільше. Не шукай "правильну" — на цьому етапі це неможливо знати. Просто ті що цікаві.</div>
+          </div>
+          <div class="next-step">
+            <div class="next-num">3</div>
+            <div class="next-text">З цими 2–3 нішами іди в <strong>Урок 1</strong> — там є покрокова інструкція як зробити повноцінний ринковий аналіз. Саме аналіз покаже чи є попит, яка конкуренція і чи варто рухатись далі. Деякі ніші відсіються самі — і це нормально. Інші несподівано виявляться сильнішими ніж здавались.</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-brand">AINFLUENCER</span>
+    <span class="footer-contact"><a href="mailto:baum.ainfluencer@gmail.com">baum.ainfluencer@gmail.com</a></span>
+  </footer>
+
+  <script>
+    function generatePrompt() {
+      const q1 = document.getElementById('q1').value.trim();
+      const q2 = document.getElementById('q2').value.trim();
+      const q3 = document.getElementById('q3').value.trim();
+      const q4 = document.getElementById('q4').value.trim();
+      const q5 = document.getElementById('q5').value.trim();
+      const q6 = document.getElementById('q6').value.trim();
+      const q7 = document.getElementById('q7').value.trim();
+      const q8 = document.getElementById('q8').value.trim();
+
+      const hasAny = q1 || q2 || q3 || q4 || q5 || q6 || q7 || q8;
+      if (!hasAny) {
+        alert('Заповни хоча б кілька полів — і промпт буде набагато точнішим 🙂');
+        return;
+      }
+
+      let profile = '';
+      if (q1) profile += `Мій досвід і робота: ${q1}\n\n`;
+      if (q2) profile += `За якими темами до мене звертаються за порадою: ${q2}\n\n`;
+      if (q3) profile += `Проблема яку я сама вирішила і знаю як це робити: ${q3}\n\n`;
+      if (q4) profile += `Теми які мене захоплюють і я готова читати про них годинами: ${q4}\n\n`;
+      if (q5) profile += `Мої хобі і захоплення у вільний час: ${q5}\n\n`;
+      if (q6) profile += `Спільноти і групи в яких я є: ${q6}\n\n`;
+      if (q7) profile += `Мій стиль роботи — що мені ближче: ${q7}\n\n`;
+      if (q8) profile += `Аудиторія якій я хочу допомагати: ${q8}\n\n`;
+
+      const prompt = `Ти — бізнес-стратег з глибоким розумінням ринку цифрових продуктів і досвідом у монетизації особистої експертизи. Твоє завдання — побачити потенціал у досвіді і інтересах людини там де вона сама його може не помічати.
+
+Я хочу знайти ніші для створення цифрових продуктів на продаж на Etsy. Допоможи мені скласти широку карту можливих ніш — на основі мого досвіду, інтересів і стилю роботи. Мета не знайти одну правильну нішу, а побачити всі напрямки де я потенційно можу створювати цінні продукти — щоб потім досліджувати і обирати самостійно.
+
+Ось мій профіль:
+
+${profile.trim()}
+
+Перед аналізом: уважно прочитай кожен рядок мого профілю. Жодна деталь не має бути проігнорована — навіть якщо щось здається незначним або несподіваним. Кожен інтерес, хобі, спільнота, навичка — це потенційна ніша або складова ніші.
+
+Проведи широкий аналіз:
+
+1. ЧИТАННЯ ПРОФІЛЮ. Що ти бачиш у моєму досвіді, навичках і інтересах? Перерахуй усі сфери, теми і компетенції які ти помітила — включно з тими про які я сама можу не думати як про цінні. Не пропусти жодного елементу з мого профілю.
+
+2. КАРТА МОЖЛИВИХ НІШ. Виходячи з кожного елементу мого профілю — склади максимально широкий список можливих ніш для цифрових продуктів на Etsy. Не обмежуйся — дай стільки варіантів скільки бачиш реальних можливостей. Для кожної ніші вкажи: яку проблему або біль вирішує цей продукт і для кого. Типи продуктів: планери, трекери, гайди, шаблони, чек-листи, міні-курси, робочі зошити, календарі, органайзери.
+
+3. НЕСПОДІВАНІ НІШІ. Які ніші я сама, можливо, не розглядала б — але вони органічно виростають з мого профілю? Поясни логіку чому це може підійти саме мені.
+
+4. ПИТАННЯ ДЛЯ ДОСЛІДЖЕННЯ. Постав мені 4–5 питань які допоможуть мені самій краще зрозуміти які з цих напрямків варто досліджувати першими.
+
+Важливо: я можу бути різноплановою людиною без одного чіткого фокусу — це нормально і навіть добре. Не намагайся звести все до однієї теми. Дай мені повну карту можливостей. Ніша має бути не просто прибутковою — якщо тема не захоплює, це все закинеться.
+
+Обмеження: не пропонуй жодних ніш або продуктів пов'язаних з AI-промптами, prompt packs або продажем промптів — Etsy активно бореться з таким контентом і видаляє подібні лістинги.`;
+
+      document.getElementById('promptOutput').textContent = prompt;
+      document.getElementById('resultBlock').classList.add('visible');
+
+      setTimeout(() => {
+        document.getElementById('resultBlock').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 100);
+    }
+
+    function copyPrompt() {
+      const text = document.getElementById('promptOutput').textContent;
+      navigator.clipboard.writeText(text).then(() => {
+        const btn = document.getElementById('copyBtn');
+        btn.textContent = 'Скопійовано ✓';
+        btn.classList.add('copied');
+        setTimeout(() => {
+          btn.textContent = 'Скопіювати';
+          btn.classList.remove('copied');
+        }, 2500);
+      });
+    }
+  </script>
+
+</body>
+</html>
